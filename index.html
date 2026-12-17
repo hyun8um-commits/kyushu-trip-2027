@@ -1116,11 +1116,12 @@ async function writeCheck(key, on) {
 }
 
 /* ── 렌더링: 일정 ── */
-function stopHTML(st) {
+function stopHTML(st, idx) {
   var cls = 'stop' + (st.rec ? ' rec' : '') + (st.alt ? ' alt' : '');
+  var chip = st.chip || String((idx || 0) + 1);
   var name = esc(st.name) + (st.jp ? ' <em>' + esc(st.jp) + '</em>' : '');
   return '<li class="' + cls + '" data-k="' + esc(st.k) + '" data-id="' + esc(st.id) + '">'
-    + '<span class="chip">' + esc(st.chip || '·') + '</span>'
+    + '<span class="chip">' + esc(chip) + '</span>'
     + '<button type="button" class="stop-main" data-k="' + esc(st.k) + '" data-id="' + esc(st.id) + '">'
     + '<span class="ln1"><span class="time">' + esc(st.time) + '</span><span class="name">' + name + '</span>'
     + (st.rec ? '<span class="recbadge">추천</span>' : '') + '</span>'
@@ -1182,9 +1183,9 @@ function renderDays() {
     var ol = sec.querySelector('.timeline');
     var stops = S.days[String(d)] || [];
     var html = '';
-    stops.forEach(function (st) {
+    stops.forEach(function (st, i) {
       if (formState && !formState.isNew && String(formState.day) === String(d) && formState.k === st.k) html += formHTML(st);
-      else html += stopHTML(st);
+      else html += stopHTML(st, i);
     });
     if (formState && formState.isNew && String(formState.day) === String(d)) html += formHTML(blankStop(d));
     ol.innerHTML = html || '<li class="stop empty"><span class="chip">·</span><div class="note">아직 일정이 없습니다. 편집 모드에서 추가할 수 있어요.</div></li>';
@@ -1204,13 +1205,13 @@ function renderDays() {
       add.hidden = false;
     } else if (add) add.hidden = true;
 
-    var boxes = $$('.timeline input[data-check]', sec);
-    var done = boxes.filter(function (i) { return i.checked; }).length;
+    var total = stops.length;
+    var done = stops.filter(function (st) { return !!CH[st.k]; }).length;
     var meta = sec.querySelector('.day-meta');
-    if (meta && boxes.length) {
+    if (meta && total) {
       var tag = meta.querySelector('.cnt');
       if (!tag) { tag = document.createElement('span'); tag.className = 'cnt'; meta.appendChild(tag); }
-      tag.textContent = ' · 체크 ' + done + '/' + boxes.length;
+      tag.textContent = ' · 체크 ' + done + '/' + total;
     }
   });
 }
@@ -1256,10 +1257,11 @@ function renderChecks() {
   });
   updateProgress();
   $$('.day[data-day]').forEach(function (sec) {
-    var boxes = $$('.timeline input[data-check]', sec);
-    var done = boxes.filter(function (i) { return i.checked; }).length;
+    var d = sec.dataset.day;
+    var stops = S.days[String(d)] || [];
+    var done = stops.filter(function (st) { return !!CH[st.k]; }).length;
     var tag = sec.querySelector('.day-meta .cnt');
-    if (tag && boxes.length) tag.textContent = ' · 체크 ' + done + '/' + boxes.length;
+    if (tag && stops.length) tag.textContent = ' · 체크 ' + done + '/' + stops.length;
   });
 }
 
@@ -1292,10 +1294,10 @@ function dayDirty(d) {
 function collectPlaces() {
   PL = {}; PLACE_DAYS = {};
   DAY_KEYS.forEach(function (d) {
-    (S.days[String(d)] || []).forEach(function (st) {
+    (S.days[String(d)] || []).forEach(function (st, i) {
       if (st.area === 'none' || st.lat === null || st.lng === null || !st.name) return;
       var id = st.id || st.k;
-      if (!PL[id]) PL[id] = { id: id, lat: st.lat, lng: st.lng, name: st.name, rec: !!st.rec, addr: st.addr || '', url: st.url || '', day: d, chip: st.chip };
+      if (!PL[id]) PL[id] = { id: id, lat: st.lat, lng: st.lng, name: st.name, rec: !!st.rec, addr: st.addr || '', url: st.url || '', day: d, chip: st.chip || String(i + 1) };
       if (!PLACE_DAYS[id]) PLACE_DAYS[id] = new Set();
       PLACE_DAYS[id].add(d);
     });
@@ -1513,12 +1515,30 @@ function gatherForm(formEl, base) {
 }
 
 async function geocode(q) {
-  var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(q);
-  var r = await fetch(url, { headers: { 'Accept': 'application/json' } });
-  if (!r.ok) throw new Error('geocode ' + r.status);
-  var j = await r.json();
-  if (!j || !j.length) return null;
-  return { lat: +j[0].lat, lng: +j[0].lon, addr: j[0].display_name || '' };
+  var tries = String(q || '').trim();
+  if (!tries) return null;
+  // 1) Photon (komoot) — 일본어 지명에 강하고 브라우저 직접 호출을 허용
+  try {
+    var p = await fetch('https://photon.komoot.io/api/?limit=1&q=' + encodeURIComponent(tries), { headers: { 'Accept': 'application/json' } });
+    if (p.ok) {
+      var pj = await p.json();
+      var f = pj && pj.features && pj.features[0];
+      if (f && f.geometry && f.geometry.coordinates) {
+        var pr = f.properties || {};
+        var label = [pr.name, pr.city, pr.state, pr.country].filter(Boolean).join(', ');
+        return { lat: +f.geometry.coordinates[1], lng: +f.geometry.coordinates[0], addr: label };
+      }
+    }
+  } catch (e) { console.warn('[geo] photon', e); }
+  // 2) Nominatim — 첫 시도가 비면 한 번 더
+  try {
+    var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(tries), { headers: { 'Accept': 'application/json' } });
+    if (!r.ok) throw new Error('nominatim ' + r.status);
+    var j = await r.json();
+    if (!j || !j.length) return null;
+    return { lat: +j[0].lat, lng: +j[0].lon, addr: j[0].display_name || '' };
+  } catch (e) { console.warn('[geo] nominatim', e); }
+  return null;
 }
 
 function flash(msg) {
@@ -1580,13 +1600,20 @@ document.addEventListener('click', function (ev) {
       pendingRender = false;
       renderAll();
     };
-    if (needGeo) {
+    if (needGeo && form.dataset.nogeo !== '1') {
       if (msg) msg.textContent = '좌표 찾는 중…';
       geocode(st.addr || st.name).then(function (g) {
-        if (g) { st.lat = g.lat; st.lng = g.lng; st.area = 'main'; if (!st.addr) st.addr = g.addr; }
-        else if (msg) { msg.textContent = '주소를 찾지 못했어요. 좌표를 직접 넣어 주세요.'; }
-        return done();
-      }).catch(function () { if (msg) msg.textContent = '좌표 검색 실패 — 그대로 저장합니다.'; done(); });
+        if (g) {
+          st.lat = g.lat; st.lng = g.lng; st.area = 'main';
+          if (!st.addr) st.addr = g.addr;
+          return done();
+        }
+        form.dataset.nogeo = '1';
+        if (msg) msg.textContent = '주소로 좌표를 찾지 못했어요. 이름을 바꿔 다시 찾거나, 저장을 한 번 더 누르면 좌표 없이 저장합니다.';
+      }).catch(function () {
+        form.dataset.nogeo = '1';
+        if (msg) msg.textContent = '좌표 검색에 실패했어요. 저장을 한 번 더 누르면 좌표 없이 저장합니다.';
+      });
       return;
     }
     done();
@@ -1661,9 +1688,9 @@ document.addEventListener('change', function (ev) {
   updateProgress();
   var sec = inp.closest('.day');
   if (sec) {
-    var boxes = $$('.timeline input[data-check]', sec);
+    var stops = S.days[String(sec.dataset.day)] || [];
     var tag = sec.querySelector('.day-meta .cnt');
-    if (tag) tag.textContent = ' · 체크 ' + boxes.filter(function (i) { return i.checked; }).length + '/' + boxes.length;
+    if (tag) tag.textContent = ' · 체크 ' + stops.filter(function (st) { return !!CH[st.k]; }).length + '/' + stops.length;
   }
 });
 
