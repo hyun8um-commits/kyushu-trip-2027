@@ -769,16 +769,16 @@ if (typeof L !== 'undefined') {
   map = L.map('map', {scrollWheelZoom:false, minZoom:7, maxZoom:18});
   map.attributionControl.setPrefix(false);
 
-  const tileLight = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-  });
   const tileOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   });
-  tileLight.addTo(map);
-  L.control.layers({'밝은 지도 (OSM)': tileLight, 'OpenStreetMap 표준': tileOsm}, null, {position: 'topright'}).addTo(map);
+  const tileTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17, subdomains: 'abc',
+    attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)'
+  });
+  tileOsm.addTo(map);
+  L.control.layers({'기본 지도 (OpenStreetMap)': tileOsm, '지형 지도 (OpenTopoMap)': tileTopo}, null, {position: 'topright'}).addTo(map);
   L.control.scale({imperial: false, position: 'bottomleft'}).addTo(map);
 
   /* Catmull-Rom로 동선 꺾인 점을 부드럽게 이어줌 */
