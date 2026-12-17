@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="2027년 1월 9–12일 미야자키·가고시마 3박 4일 가족 여행 동선 지도와 일정표">
+<meta property="og:title" content="미야자키·가고시마 3박 4일 동선 (2027.01.09–01.12)">
+<meta property="og:description" content="렌트카로 도는 남규슈 — 다카치호 고원에서 사쿠라지마까지. 일차별 동선 지도와 일정표.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F1E5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>미야자키·가고시마 3박 4일 동선 · 2027</title>
+<style>
+:root{
+  --f-disp:'Jua',system-ui,sans-serif;
+  --f-body:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --paper:#F7F1E5; --card:#FFFDF7; --ink:#241F18; --ink-2:#5F5749; --ink-3:#8C8375;
+  --line:#E2D7C3; --sea:#CDE2EC; --sea-2:#BBD6E4; --land:#F1E6CB; --coast:#BCAB8D;
+  --shadow:0 1px 2px rgba(70,50,25,.05),0 10px 28px -16px rgba(70,50,25,.35);
+  --d1:#0F6F7B; --d1t:rgba(15,111,123,.10); --d1h:rgba(15,111,123,.28);
+  --d2:#BE6412; --d2t:rgba(190,100,18,.11); --d2h:rgba(190,100,18,.28);
+  --d3:#2B7340; --d3t:rgba(43,115,64,.11); --d3h:rgba(43,115,64,.28);
+  --d4:#93387E; --d4t:rgba(147,56,126,.11); --d4h:rgba(147,56,126,.28);
+  --warn:#B4462A; --warnt:rgba(180,70,42,.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#131417; --card:#1C1D21; --ink:#F1EADF; --ink-2:#B4AA9B; --ink-3:#857D71;
+    --line:#31323A; --sea:#16242C; --sea-2:#101C23; --land:#272419; --coast:#4E4A3F;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.8);
+    --d1:#54C6D2; --d1t:rgba(84,198,210,.14); --d1h:rgba(84,198,210,.34);
+    --d2:#E9A253; --d2t:rgba(233,162,83,.14); --d2h:rgba(233,162,83,.34);
+    --d3:#72CA8A; --d3t:rgba(114,202,138,.14); --d3h:rgba(114,202,138,.34);
+    --d4:#D882BF; --d4t:rgba(216,130,191,.14); --d4h:rgba(216,130,191,.34);
+    --warn:#EE8A6E; --warnt:rgba(238,138,110,.13);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:15px/1.55 var(--f-body);
+  -webkit-text-size-adjust:100%;
+  padding:0 0 env(safe-area-inset-bottom);
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.55), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(120,95,60,.028) 0 1px, transparent 1px 4px);
+}
+@media (prefers-color-scheme:dark){ body::before{background:none} }
+.page{position:relative; z-index:1; max-width:560px; margin:0 auto; padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+/* ── hero ── */
+.hero{padding:26px 2px 4px}
+.kicker{font:600 10.5px var(--f-mono); letter-spacing:.2em; color:var(--ink-3); text-transform:uppercase; margin:0}
+h1{font:400 34px/1.08 var(--f-disp); margin:8px 0 5px; letter-spacing:-.01em}
+.sub{margin:0; font-size:13px; color:var(--ink-2)}
+.tickets{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+.tk{display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px dashed var(--line); border-radius:11px; background:var(--card); font:12.5px var(--f-mono); color:var(--ink)}
+.tk .d{font-weight:700; color:var(--c1); min-width:34px}
+.tk .ar{color:var(--ink-3)}
+
+/* ── map ── */
+.mapcard{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:10px 10px 12px; box-shadow:var(--shadow)}
+.filters{display:flex; gap:6px; margin:2px 2px 10px; overflow-x:auto; scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink-2); font:500 12.5px var(--f-body); cursor:pointer; transition:.16s}
+.fbtn .dot{width:7px;height:7px;border-radius:50%;background:var(--dc,#B9B0A0)}
+.fbtn[data-day="1"]{--dc:var(--d1)} .fbtn[data-day="2"]{--dc:var(--d2)}
+.fbtn[data-day="3"]{--dc:var(--d3)} .fbtn[data-day="4"]{--dc:var(--d4)}
+.fbtn.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.fbtn.on .dot{background:var(--paper)}
+.mapwrap{position:relative; border-radius:13px; overflow:hidden; background:linear-gradient(180deg,var(--sea) 0%,var(--sea-2) 100%); box-shadow:inset 0 0 0 1px rgba(120,120,110,.10)}
+.mapwrap svg{display:block; width:100%; height:auto}
+.maptag{position:absolute; left:10px; top:9px; font:600 9.5px var(--f-mono); letter-spacing:.16em; color:var(--ink-3); background:rgba(255,253,247,.72); border-radius:5px; padding:3px 6px; backdrop-filter:blur(2px)}
+@media (prefers-color-scheme:dark){.maptag{background:rgba(28,29,33,.72)}}
+
+.pin{position:absolute; width:22px; height:22px; padding:0; border:0; border-radius:50%; transform:translate(-50%,-50%);
+  background:var(--c); color:#fff; font:700 11px/22px var(--f-mono); text-align:center; cursor:pointer; z-index:2;
+  box-shadow:0 0 0 2.5px var(--card), 0 2px 5px rgba(0,0,0,.28); transition:transform .16s, box-shadow .16s, opacity .2s}
+.pin[data-day="1"]{--c:var(--d1);--h:var(--d1h)} .pin[data-day="2"]{--c:var(--d2);--h:var(--d2h)}
+.pin[data-day="3"]{--c:var(--d3);--h:var(--d3h)} .pin[data-day="4"]{--c:var(--d4);--h:var(--d4h)}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.pin:active{transform:translate(-50%,-50%) scale(.92)}
+.pin.is-active{z-index:4; box-shadow:0 0 0 2.5px var(--card), 0 0 0 5px var(--h), 0 3px 8px rgba(0,0,0,.3)}
+.pin b{position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); display:none;
+  font:600 10px/1.3 var(--f-body); color:var(--ink); background:rgba(255,253,247,.93); padding:2px 6px; border-radius:6px;
+  white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.18); pointer-events:none}
+@media (prefers-color-scheme:dark){.pin b{background:rgba(28,29,33,.93)}}
+.pin.side-l b{left:auto; right:calc(100% + 6px); bottom:auto; top:50%; transform:translateY(-50%)}
+.pin.is-active b{display:block}
+.mapwrap.filtered .pin.lb:not(.is-dim) b,.insetwrap.filtered .pin.lb:not(.is-dim) b{display:block}
+.pin.is-dim{opacity:.22; z-index:1}
+.pin.is-dim b{display:none!important}
+/* 추천 핀 — 점선 테두리 사각형 + 별 (메모 코스의 실선 원형 핀과 구분) */
+.pin.rec{width:21px;height:21px;border-radius:7px;background:var(--card);color:var(--c);
+  border:1.5px dashed var(--c);font:700 10px/18px var(--f-body);box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.pin.rec.is-active{box-shadow:0 0 0 2px var(--card), 0 0 0 5px var(--h), 0 3px 8px rgba(0,0,0,.3)}
+.pin.rec:active{transform:translate(-50%,-50%) scale(.92)}
+.legend{display:flex;flex-wrap:wrap;gap:5px 15px;margin:0 3px 10px;font:500 11.5px var(--f-body);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink-2);border-radius:2px}
+.legend i.dash{border-top-style:dashed;border-top-width:2.5px}
+.legend i.sq{width:13px;height:13px;border:1.5px dashed var(--ink-2);border-radius:5px;height:13px;width:13px}
+.recbadge{display:inline-block;font:700 9.5px/1 var(--f-body);letter-spacing:.04em;color:var(--c);
+  border:1px dashed var(--h);border-radius:5px;padding:3px 5px;white-space:nowrap;transform:translateY(-1px)}
+.stop.rec .chip{background:transparent;border:1.5px dashed var(--h);color:var(--c);font:700 11px/23px var(--f-body)}
+.stop.rec .name{color:var(--ink)}
+.insetwrap{margin-top:9px; position:relative; border-radius:13px; overflow:hidden; background:linear-gradient(180deg,var(--sea) 0%,var(--sea-2) 100%); box-shadow:inset 0 0 0 1px rgba(120,120,110,.10)}
+.insetwrap svg{display:block; width:100%; height:auto}
+.insetwrap .maptag{font-size:9px}
+.mapfoot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 3px 0; font:11px var(--f-body); color:var(--ink-3)}
+@media (prefers-color-scheme:dark){.pin.rec{color:var(--c)} .stop.rec .chip{color:var(--c)} .recbadge{color:var(--c)}}
+
+/* ── focus panel ── */
+.focus[data-day="1"]{--c:var(--d1);--h:var(--d1h)}
+.focus[data-day="2"]{--c:var(--d2);--h:var(--d2h)}
+.focus[data-day="3"]{--c:var(--d3);--h:var(--d3h)}
+.focus[data-day="4"]{--c:var(--d4);--h:var(--d4h)}
+.focus{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+.focus-top{display:flex; align-items:center; gap:8px; padding:12px 14px 8px}
+.dbadge{font:600 10.5px var(--f-mono); padding:3px 8px; border-radius:6px; color:#fff; background:var(--c); white-space:nowrap}
+.focus h3{margin:0; font:400 17px/1.25 var(--f-disp)}
+.focus .jp{margin:2px 0 0; font-size:11.5px; color:var(--ink-3)}
+.focus iframe{display:block; width:100%; height:250px; border:0; background:var(--sea)}
+.focus-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px 13px; flex-wrap:wrap}
+.focus-foot .addr{font-size:11px; color:var(--ink-3); flex:1 1 120px; min-width:0}
+.glink{font:600 12.5px var(--f-body); color:var(--c); text-decoration:none; border-bottom:1.5px solid var(--h); padding-bottom:1px; white-space:nowrap}
+.glink.jump{color:var(--ink-2); border-bottom-color:var(--line)}
+
+/* ── days ── */
+.day{margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+.day[data-day="1"]{--c:var(--d1); --t:var(--d1t); --h:var(--d1h)}
+.day[data-day="2"]{--c:var(--d2); --t:var(--d2t); --h:var(--d2h)}
+.day[data-day="3"]{--c:var(--d3); --t:var(--d3t); --h:var(--d3h)}
+.day[data-day="4"]{--c:var(--d4); --t:var(--d4t); --h:var(--d4h)}
+.day-bar{height:4px; background:var(--c)}
+.day-head{display:flex; align-items:baseline; gap:10px; padding:14px 16px 0}
+.day-num{font:700 15px var(--f-mono); color:var(--c); letter-spacing:.04em; padding-top:3px}
+.day-head h2{margin:0; font:400 20px/1.2 var(--f-disp)}
+.day-meta{margin:3px 16px 0; font-size:12px; color:var(--ink-2)}
+.day-meta .n{font:600 11px var(--f-mono); color:var(--c)}
+.flags{margin:10px 14px 2px; display:grid; gap:6px}
+.flag{font-size:12px; line-height:1.45; padding:8px 10px; border-radius:9px; background:var(--t); border-left:3px solid var(--c); color:var(--ink)}
+.flag.warn{background:var(--warnt); border-left-color:var(--warn); color:var(--ink)}
+.flag b{font-weight:700}
+.timeline{list-style:none; margin:8px 0 0; padding:0 8px 10px}
+.stop{display:grid; grid-template-columns:26px minmax(0,1fr) 30px; gap:10px; align-items:start; padding:11px 6px; border-radius:12px; transition:background .18s}
+.stop+.stop{border-top:1px dashed var(--line)}
+.stop.is-active{background:var(--t)}
+.chip{width:26px; height:26px; border-radius:50%; background:var(--c); color:#fff; font:700 11px/26px var(--f-mono); text-align:center; margin-top:1px}
+.stop.alt .chip{background:transparent; border:1.5px solid var(--h); color:var(--c); font:400 13px/23px var(--f-body)}
+.stop-main{display:block; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; min-width:0}
+.ln1{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.time{font:700 12px var(--f-mono); color:var(--c); letter-spacing:.02em}
+.name{font:400 16px/1.25 var(--f-disp); word-break:keep-all}
+.name em{font-style:normal; font:11px var(--f-body); color:var(--ink-3); margin-left:4px}
+.note{display:block; font-size:12.5px; line-height:1.5; color:var(--ink-2); margin-top:3px; word-break:keep-all}
+.leg{display:inline-block; margin-top:6px; font:11px var(--f-mono); color:var(--ink-3); background:var(--paper); border:1px solid var(--line); padding:2px 7px; border-radius:20px}
+.tick{position:relative; width:30px; height:30px; margin-top:1px}
+.tick input{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.tick i{display:block; width:26px; height:26px; border-radius:9px; border:1.6px solid var(--line); background:var(--card); transition:.15s}
+.tick input:checked+i{background:var(--c); border-color:var(--c)}
+.tick input:checked+i::after{content:""; position:absolute; left:9px; top:4px; width:6px; height:11px; border:2.2px solid #fff; border-top:0; border-left:0; transform:rotate(40deg)}
+				@media (prefers-color-scheme:dark){.tick input:checked+i::after{border-color:#0F1013} .chip,.dbadge,.pin{color:#14151A}}
+
+/* ── booking / prep ── */
+.book{margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--shadow)}
+.book h2{margin:0 0 12px; font:400 19px var(--f-disp)}
+.brow{display:grid; grid-template-columns:76px minmax(0,1fr); gap:10px; padding:9px 0; border-top:1px dashed var(--line); font-size:13px}
+.brow:first-of-type{border-top:0}
+.brow dt{font:600 10.5px var(--f-mono); color:var(--ink-3); letter-spacing:.08em; text-transform:uppercase; padding-top:3px}
+.brow dd{margin:0; line-height:1.5}
+.mono{font:600 12.5px var(--f-mono); letter-spacing:.03em}
+.hint{display:block; margin-top:3px; font-size:11.5px; color:var(--ink-3)}
+.prep{margin-top:16px; padding:16px 10px 10px}
+.plist{list-style:none; margin:0; padding:0}
+.prep h2{margin:0 6px 10px}
+.plist li{display:grid; grid-template-columns:minmax(0,1fr) 30px; gap:10px; align-items:center; padding:9px 6px; border-top:1px dashed var(--line)}
+.plist li:first-child{border-top:0}
+.plist .pt{font-size:13px; line-height:1.45}
+.plist .pt small{display:block; color:var(--ink-3); font-size:11.5px}
+.progress{display:flex; align-items:center; gap:10px; margin:0 0 6px}
+.progress .bar{flex:1; height:5px; border-radius:3px; background:var(--line); overflow:hidden}
+.progress .bar span{display:block; height:100%; width:0; background:var(--ink); transition:width .3s}
+.progress .num{font:700 11px var(--f-mono); color:var(--ink-2)}
+footer{margin:26px 4px 0; font-size:11px; line-height:1.6; color:var(--ink-3)}
+footer b{color:var(--ink-2)}
+
+/* ── wide ── */
+@media (min-width:900px){
+  html[data-wide] .page{max-width:1180px; padding:0 28px 56px; display:grid; grid-template-columns:minmax(0,540px) minmax(0,1fr); column-gap:34px; align-items:start}
+  html[data-wide] .hero{grid-column:1/-1}
+  html[data-wide] .col-map{position:sticky; top:20px}
+  html[data-wide] .day:first-child{margin-top:0}
+  html[data-wide] h1{font-size:42px}
+  html[data-wide] .focus iframe{height:300px}
+  html[data-wide] .mapcard{max-width:520px}
+}
+
+/* ── interactive leaflet map ── */
+:root{--f-body:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.mapwrap{isolation:isolate}
+#map{width:100%; height:430px; background:var(--sea); font:12px var(--f-body); z-index:1}
+.leaflet-container{background:var(--sea); font:12px var(--f-body)}
+.leaflet-control-zoom a{color:var(--ink)!important; background:var(--card)!important; border-color:var(--line)!important}
+.leaflet-control-zoom a:hover{background:var(--paper)!important}
+.leaflet-control-attribution{font:10px var(--f-body)!important; background:rgba(255,253,247,.82)!important; color:var(--ink-3)!important}
+.leaflet-control-attribution a{color:var(--ink-2)!important}
+.leaflet-control-layers{background:var(--card)!important; color:var(--ink)!important; border:1px solid var(--line)!important; border-radius:10px!important; box-shadow:0 2px 8px rgba(0,0,0,.12)!important}
+.leaflet-control-layers-expanded{padding:7px 11px!important; font:12px var(--f-body)!important}
+.leaflet-control-scale-line{background:rgba(255,253,247,.75)!important; color:var(--ink-2)!important; border-color:var(--ink-3)!important; font:10px var(--f-mono)!important}
+.leaflet-tooltip.mk-tip{background:var(--card); border:1px solid var(--line); color:var(--ink); font:600 10.5px/1.3 var(--f-body); padding:3px 7px; border-radius:7px; box-shadow:0 2px 6px rgba(0,0,0,.18); white-space:nowrap}
+.leaflet-tooltip.mk-tip::before{display:none}
+.mk-wrap{background:none; border:0}
+.mk{display:flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%;
+  background:var(--c); color:#fff; font:700 11px/1 var(--f-mono);
+  box-shadow:0 0 0 2.5px var(--card), 0 2px 5px rgba(0,0,0,.30);
+  transition:transform .16s, box-shadow .16s, opacity .2s}
+.mk[data-day="1"]{--c:var(--d1); --h:var(--d1h)} .mk[data-day="2"]{--c:var(--d2); --h:var(--d2h)}
+.mk[data-day="3"]{--c:var(--d3); --h:var(--d3h)} .mk[data-day="4"]{--c:var(--d4); --h:var(--d4h)}
+.mk.rec{border-radius:7px; background:var(--card); color:var(--c); border:1.6px dashed var(--c); box-shadow:0 2px 5px rgba(0,0,0,.16)}
+.mk.is-active{transform:scale(1.2); box-shadow:0 0 0 2.5px var(--card), 0 0 0 5px var(--h), 0 3px 8px rgba(0,0,0,.32)}
+.mk.rec.is-active{box-shadow:0 0 0 2px var(--card), 0 0 0 5px var(--h), 0 3px 8px rgba(0,0,0,.32)}
+.mk.is-dim{filter:saturate(.35)}
+.mzoom{flex:0 0 auto; font:600 11px var(--f-body); color:var(--ink-2); background:var(--card); border:1px solid var(--line);
+  padding:4px 9px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.mzoom:active{transform:scale(.97)}
+@media (prefers-color-scheme:dark){
+  .mk{color:#14151A} .mk.rec{color:var(--c)}
+  .leaflet-tile-pane{filter:brightness(.84) saturate(.85)}
+  .leaflet-control-attribution{background:rgba(28,29,33,.82)!important}
+  .leaflet-control-scale-line{background:rgba(28,29,33,.75)!important}
+}
+@media (min-width:900px){
+  #map{height:370px}
+  html[data-wide] .focus iframe{height:225px}
+}
+
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <p class="kicker">2027.01.09 SAT — 01.12 TUE · 3박 4일 · 4인</p>
+    <h1>미야자키 · 가고시마</h1>
+    <p class="sub">렌트카로 도는 남규슈 — 다카치호 고원에서 사쿠라지마까지</p>
+    <ul class="tickets">
+      <li class="tk" style="--c1:var(--d1)"><span class="d">1/9</span> 인천 09:20 <span class="ar">→</span> 미야자키 11:00</li>
+      <li class="tk" style="--c1:var(--d4)"><span class="d">1/12</span> 가고시마 15:15 <span class="ar">→</span> 인천 17:05</li>
+      <li class="tk" style="--c1:var(--ink-2)"><span class="d">렌트카</span> 오릭스 SA 5인승 편도 · 미야자키공항 12:00 인수 → 가고시마공항 13:00 반납</li>
+    </ul>
+  </header>
+
+  <div class="col-map">
+    <section class="mapcard">
+      <div class="filters" id="filters">
+        <button class="fbtn on" data-day="all">전체 동선</button>
+        <button class="fbtn" data-day="1"><span class="dot"></span>1일차</button>
+        <button class="fbtn" data-day="2"><span class="dot"></span>2일차</button>
+        <button class="fbtn" data-day="3"><span class="dot"></span>3일차</button>
+        <button class="fbtn" data-day="4"><span class="dot"></span>4일차</button>
+      </div>
+
+      <div class="legend">
+        <span><i></i>메모 동선</span>
+        <span><i class="dash"></i>추천 동선</span>
+        <span><i class="sq"></i>주변 추천</span>
+      </div>
+
+      <div class="mapwrap" id="mapMain">
+        <div id="map" role="application" aria-label="미야자키·가고시마 동선 지도"></div>
+      </div>
+
+      <div class="mapfoot">
+        <span>핀을 누르면 상세 지도와 일정이 함께 열립니다</span>
+        <button type="button" class="mzoom" id="zoomInset">가고시마 시내 확대</button>
+      </div>
+    </section>
+
+    <section class="focus" id="focus" data-day="1">
+      <div class="focus-top">
+        <span class="dbadge" id="fBadge">1일차</span>
+        <div>
+          <h3 id="fName">미야자키공항</h3>
+          <p class="jp" id="fJp">11:00 · 宮崎空港</p>
+        </div>
+      </div>
+      <iframe id="fMap" src="https://maps.google.com/maps?q=31.876206,131.448398&amp;z=15&amp;output=embed" title="선택한 장소 구글맵" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="focus-foot">
+        <span class="addr" id="fAddr">〒880-0912 미야자키현 미야자키시 아카에</span>
+        <a class="glink jump" id="fJump" href="#">일정 카드로 ↓</a>
+        <a class="glink" id="fLink" href="https://maps.google.com/?cid=764775556610470098" target="_blank" rel="noopener">구글맵에서 열기 ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-list">
+
+    <section class="day" data-day="1" id="day1">
+      <div class="day-bar"></div>
+      <div class="day-head"><span class="day-num">DAY 1</span><h2>미야자키 남부 해안</h2></div>
+      <p class="day-meta">1월 9일 (토) · 공항 → 아오시마 해안 → 선멧세 니치난 → 시내</p>
+      <div class="flags">
+        <div class="flag">11:00 도착 → <b>12:00 오릭스 차량 인수</b>. 짐이 4인분이면 트렁크가 꽉 차니 인수 후 바로 출발하는 편이 좋습니다.</div>
+        <div class="flag">선멧세는 <b>09:30~17:00</b>(화·수 휴무) — 토요일은 정상 영업, 마지막 입장 서두르지 않아도 됩니다.</div>
+      </div>
+      <ol class="timeline">
+        <li class="stop" data-id="kmi">
+          <span class="chip">1</span>
+          <button class="stop-main" data-id="kmi">
+            <span class="ln1"><span class="time">11:00</span><span class="name">미야자키공항 <em>宮崎空港</em></span></span>
+            <span class="note">도착·입국 수속. 오릭스 미야자키공항점에서 12:00 SA 5인승 인수.</span>
+            <span class="leg">🚗 다음 구간 17분 · 11.4km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="kmi" aria-label="미야자키공항 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="aoshima">
+          <span class="chip">2</span>
+          <button class="stop-main" data-id="aoshima">
+            <span class="ln1"><span class="time">12:15</span><span class="name">아오시마 <em>青島</em></span></span>
+            <span class="note">도깨비 빨래판 산책, 근처에서 가벼운 점심. 섬 둘레 1.5km.</span>
+            <span class="leg">🚗 10분 · 3km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="aoshima" aria-label="아오시마 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="horikiri">
+          <span class="chip">3</span>
+          <button class="stop-main" data-id="horikiri">
+            <span class="ln1"><span class="time">13:45</span><span class="name">호리키리고개 <em>堀切峠</em></span></span>
+            <span class="note">미치노에키 피닉스 옆 절벽 드라이브. 내려가는 길에 잠깐.</span>
+            <span class="leg">🚗 24분 · 16.7km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="horikiri" aria-label="호리키리고개 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="sunmesse">
+          <span class="chip">4</span>
+          <button class="stop-main" data-id="sunmesse">
+            <span class="ln1"><span class="time">14:35</span><span class="name">선멧세 니치난 <em>サンメッセ日南</em></span></span>
+            <span class="note">모아이 7기와 오션뷰 정원. 입장 마감 17:00.</span>
+            <span class="leg">🚗 11분 · 5.7km → 우도 신궁</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="sunmesse" aria-label="선멧세 니치난 방문"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="udo">
+          <span class="chip">5</span>
+          <button class="stop-main" data-id="udo">
+            <span class="ln1"><span class="time">16:05</span><span class="name">우도신궁 <em>鵜戸神宮</em></span><span class="recbadge">추천</span></span>
+            <span class="note">해안 절벽 굴 안의 신사. 선멧세에서 11분, 개문 06:00~18:00.</span>
+            <span class="leg">🚗 40km → 도미인</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="udo" aria-label="우도신궁 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="dormy">
+          <span class="chip">6</span>
+          <button class="stop-main" data-id="dormy">
+            <span class="ln1"><span class="time">17:50</span><span class="name">도미인 미야자키 <em>ドーミーイン宮崎</em></span></span>
+            <span class="note">체크인 후 최상층 노천온천. 시내 중심, 저녁집까지 도보권.</span>
+            <span class="leg">🅿️ 호텔 주차장 유료</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="dormy" aria-label="도미인 미야자키 체크인"><i></i></label>
+        </li>
+        <li class="stop alt" data-id="maruman">
+          <span class="chip">🍢</span>
+          <button class="stop-main" data-id="maruman">
+            <span class="ln1"><span class="time">19:00</span><span class="name">마루만 야키토리 본점 <em>丸万焼鳥</em></span></span>
+            <span class="note">미야자키 지킨난(닭다리살) 원조. 17:00~21:00 · 일요일 휴무. 도보 2분.</span>
+            <span class="leg">대안 · 아지쇼 오츠카 11:00~21:00 (차 5분)</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="maruman" aria-label="마루만 야키토리 방문"><i></i></label>
+        </li>
+        <li class="stop alt" data-id="ajisho">
+          <span class="chip">🍴</span>
+          <button class="stop-main" data-id="ajisho">
+            <span class="ln1"><span class="time">19:00</span><span class="name">아지쇼 오츠카 <em>味処 大塚</em></span></span>
+            <span class="note">치킨난반 노포. 11:00~21:00, 도미인에서 차로 5분.</span>
+            <span class="leg">4인은 웨이팅 가능 · 일찍 가세요</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="ajisho" aria-label="아지쇼 오츠카 방문"><i></i></label>
+        </li>
+      </ol>
+    </section>
+
+    <section class="day" data-day="2" id="day2">
+      <div class="day-bar"></div>
+      <div class="day-head"><span class="day-num">DAY 2</span><h2>다카치호 · 기리시마</h2></div>
+      <p class="day-meta">1월 10일 (일) · 협곡 → 료칸</p>
+      <div class="flags">
+        <div class="flag">세이류소 <b>석식 18:30</b> · 노천온천. 다카치호 보트는 현장 대기가 길어 <b>사전예약</b>이 편합니다.</div>
+      </div>
+      <ol class="timeline">
+        <li class="stop" data-id="dormy">
+          <span class="chip">1</span>
+          <button class="stop-main" data-id="dormy">
+            <span class="ln1"><span class="time">07:45</span><span class="name">도미인 출발 <em>ドーミーイン宮崎</em></span></span>
+            <span class="note">조식 먹고 바로. 히가시큐슈 자동차도 → 노베오카 → 국도 218호선.</span>
+            <span class="leg">🚗 2시간 · 134km → 다카치호</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="dormy2" aria-label="도미인 출발"><i></i></label>
+        </li>
+        <li class="stop" data-id="takachiho">
+          <span class="chip">2</span>
+          <button class="stop-main" data-id="takachiho">
+            <span class="ln1"><span class="time">09:45</span><span class="name">다카치호 협곡 <em>高千穂峡</em></span></span>
+            <span class="note">마나이 폭포 산책. 보트는 현장 대기 길어서 사전예약 권장. 점심은 협곡 앞에서.</span>
+            <span class="leg">🚗 202km → 세이류소</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="takachiho" aria-label="다카치호 협곡 방문"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="amano">
+          <span class="chip">3</span>
+          <button class="stop-main" data-id="amano">
+            <span class="ln1"><span class="time">12:30</span><span class="name">아마노이와토 신사 <em>天岩戸神社</em></span><span class="recbadge">추천</span></span>
+            <span class="note">해 뜨는 동굴 앞 바위를 모시는 신사. 협곡에서 차로 17분.</span>
+            <span class="leg">🚗 9.2km · 협곡 기준</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="amano" aria-label="아마노이와토 신사 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="seiryuso">
+          <span class="chip">4</span>
+          <button class="stop-main" data-id="seiryuso">
+            <span class="ln1"><span class="time">17:30</span><span class="name">모미지다니 세이류소 <em>もみじ谷 清流荘</em></span></span>
+            <span class="note">체크인 후 석식·노천온천. 기리시마 온천가 안, 마루오 폭포 도보권.</span>
+            <span class="leg">♨️ 노천온천 · 석식 18:30~</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="seiryuso" aria-label="모미지다니 세이류소 체크인"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="teruha">
+          <span class="chip">↺</span>
+          <button class="stop-main" data-id="teruha">
+            <span class="ln1"><span class="time">선택</span><span class="name">테루하 현수교 <em>照葉大吊橋</em></span><span class="recbadge">추천</span></span>
+            <span class="note">아야초 계곡을 가로지르는 현수교. 미야자키 시내에서 45분.</span>
+            <span class="leg">09:00~17:00 · 입장 350엔</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="teruha" aria-label="테루하 현수교 방문"><i></i></label>
+        </li>
+      </ol>
+    </section>
+
+    <section class="day" data-day="3" id="day3">
+      <div class="day-bar"></div>
+      <div class="day-head"><span class="day-num">DAY 3</span><h2>기리시마 · 가고시마</h2></div>
+      <p class="day-meta">1월 11일 (월·성인의 날) · 료칸 → 마루오 폭포 → 가고시마 시내</p>
+      <div class="flags">
+        <div class="flag"><b>가고시마 시내 숙소는 아직 미정</b>입니다. 4일차 아침 페리 터미널까지 차로 6분 거리인 <b>텐몬칸·중앙역 권역</b>으로 잡으면 동선이 가장 편합니다.</div>
+        <div class="flag"><b>쿠로카츠테이 덴몬칸점은 월요일 휴무.</b> 3일차는 월요일이라 중앙역 본점(11:00~15:30, 17:00~22:00)이나 쿠로부타 후쿠야(11:00~14:30, 17:00~22:00)로 가세요.</div>
+      </div>
+      <ol class="timeline">
+        <li class="stop" data-id="seiryuso">
+          <span class="chip">1</span>
+          <button class="stop-main" data-id="seiryuso">
+            <span class="ln1"><span class="time">10:15</span><span class="name">세이류소 체크아웃 <em>清流荘</em></span></span>
+            <span class="note">아침 온천 한 번 더 하고 출발. 료칸 앞이 바로 마루오 온천가.</span>
+            <span class="leg">🚗 10분 · 6.1km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="seiryuso1" aria-label="세이류소 체크아웃"><i></i></label>
+        </li>
+        <li class="stop" data-id="shinwa">
+          <span class="chip">2</span>
+          <button class="stop-main" data-id="shinwa">
+            <span class="ln1"><span class="time">10:30</span><span class="name">기리시마 신와노사토 공원 <em>霧島神話の里公園</em></span></span>
+            <span class="note">사쿠라지마를 통째로 보는 언덕 전망. 날씨 좋은 날 사진 지점.</span>
+            <span class="leg">🚗 10분 · 5.9km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="shinwa" aria-label="신와노사토 공원 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="maruo">
+          <span class="chip">3</span>
+          <button class="stop-main" data-id="maruo">
+            <span class="ln1"><span class="time">12:10</span><span class="name">마루오 폭포 <em>丸尾滝</em></span></span>
+            <span class="note">유황 온천수가 떨어지는 폭포. 근처에서 점심.</span>
+            <span class="leg">🚗 14분 · 8.8km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="maruo" aria-label="마루오 폭포 방문"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="kirishimajingu">
+          <span class="chip">4</span>
+          <button class="stop-main" data-id="kirishimajingu">
+            <span class="ln1"><span class="time">13:10</span><span class="name">기리시마 신궁 <em>霧島神宮</em></span><span class="recbadge">추천</span></span>
+            <span class="note">국보 지정 남규슈 대표 신사. 참배로·수령 800년 삼나무.</span>
+            <span class="leg">🚗 71분 · 57km → 센간엔</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="kirishimajingu" aria-label="기리시마 신궁 방문"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="senganen">
+          <span class="chip">5</span>
+          <button class="stop-main" data-id="senganen">
+            <span class="ln1"><span class="time">15:00</span><span class="name">센간엔 정원 <em>仙巌園</em></span><span class="recbadge">추천</span></span>
+            <span class="note">사쿠라지마를 배경으로 깔은 사쓰마 영주 정원. 09:00~17:00.</span>
+            <span class="leg">🚗 10분 · 4.5km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="senganen" aria-label="센간엔 방문"><i></i></label>
+        </li>
+        <li class="stop rec" data-id="shiroyama">
+          <span class="chip">6</span>
+          <button class="stop-main" data-id="shiroyama">
+            <span class="ln1"><span class="time">16:50</span><span class="name">시로야마 전망대 <em>城山公園</em></span><span class="recbadge">추천</span></span>
+            <span class="note">사쿠라지마와 시내를 한 장에. 해질 무렵이 가장 좋습니다.</span>
+            <span class="leg">🚗 11분 · 2.8km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="shiroyama" aria-label="시로야마 전망대 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="kago_stay">
+          <span class="chip">7</span>
+          <button class="stop-main" data-id="kago_stay">
+            <span class="ln1"><span class="time">17:45</span><span class="name">가고시마 시내 숙소 <em>鹿児島市内</em></span></span>
+            <span class="note">텐몬칸·중앙역 권역 (숙소 미정 — 예약 후 이 카드에서 바로 확인).</span>
+            <span class="leg">🅿️ 주차 있는 숙소로 잡으세요</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="kago_stay" aria-label="가고시마 숙소 체크인"><i></i></label>
+        </li>
+        <li class="stop alt" data-id="kurokatsu">
+          <span class="chip">🍱</span>
+          <button class="stop-main" data-id="kurokatsu">
+            <span class="ln1"><span class="time">19:00</span><span class="name">쿠로카츠테이 중앙역 본점 <em>黒かつ亭</em></span></span>
+            <span class="note">흑돼지 등심·안심 정식. 중앙역 앞, 월요일 영업. 11:00~15:30 / 17:00~22:00.</span>
+            <span class="leg">대안 · 쿠로부타 후쿠야 17:00~22:00 (텐몬칸)</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="kurokatsu" aria-label="쿠로카츠테이 방문"><i></i></label>
+        </li>
+        <li class="stop alt" data-id="fukunoya">
+          <span class="chip">🍴</span>
+          <button class="stop-main" data-id="fukunoya">
+            <span class="ln1"><span class="time">19:00</span><span class="name">쿠로부타 후쿠야 <em>黒豚ふくのや</em></span></span>
+            <span class="note">흑돼지 샤브·돈카츠. 텐몬칸 안쪽, 11:00~14:30 / 17:00~22:00. 예약 가능.</span>
+            <span class="leg">숙소가 텐몬칸이면 여기가 편함</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="fukunoya" aria-label="쿠로부타 후쿠야 방문"><i></i></label>
+        </li>
+      </ol>
+    </section>
+
+    <section class="day" data-day="4" id="day4">
+      <div class="day-bar"></div>
+      <div class="day-head"><span class="day-num">DAY 4</span><h2>사쿠라지마 · 귀국</h2></div>
+      <p class="day-meta">1월 12일 (화) · 페리 왕복 → 공항</p>
+      <div class="flags">
+        <div class="flag"><b>12:00 공항 출발 → 13:00 오릭스 반납 → 15:15 출국</b>. 페리는 15~20분 간격 · 편도 15분입니다.</div>
+        <div class="flag">차를 배에 태우는 것보다 <b>터미널 주차 후 도보 승선</b>이 훨씬 빠릅니다. 섬에서는 도보 6분 거리 족욕만 하고 돌아오세요.</div>
+      </div>
+      <ol class="timeline">
+        <li class="stop" data-id="kago_stay">
+          <span class="chip">1</span>
+          <button class="stop-main" data-id="kago_stay">
+            <span class="ln1"><span class="time">08:30</span><span class="name">숙소 체크아웃 <em>鹿児島市内</em></span></span>
+            <span class="note">짐은 차에 싣고 페리 터미널로. 짐 들고 다닐 일 없게.</span>
+            <span class="leg">🚗 6분 · 1.5km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="kago_stay2" aria-label="숙소 체크아웃"><i></i></label>
+        </li>
+        <li class="stop" data-id="ferry_term">
+          <span class="chip">2</span>
+          <button class="stop-main" data-id="ferry_term">
+            <span class="ln1"><span class="time">08:45</span><span class="name">사쿠라지마 페리 터미널 <em>桜島フェリー</em></span></span>
+            <span class="note">터미널 주차 후 도보 승선. 24시간 운항, 15~20분 간격.</span>
+            <span class="leg">⛴️ 편도 15분 · 왕복 요금 현장 결제</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="ferry_term" aria-label="페리 터미널 도착"><i></i></label>
+        </li>
+        <li class="stop" data-id="sakura_port">
+          <span class="chip">3</span>
+          <button class="stop-main" data-id="sakura_port">
+            <span class="ln1"><span class="time">09:10</span><span class="name">사쿠라지마항 <em>桜島港</em></span></span>
+            <span class="note">섬 일주 버스는 1시간에 1대·현금만 — 이번엔 타지 않습니다.</span>
+            <span class="leg">🚶 6분 → 족욕</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="sakura_port" aria-label="사쿠라지마항 도착"><i></i></label>
+        </li>
+        <li class="stop" data-id="ashiyu">
+          <span class="chip">4</span>
+          <button class="stop-main" data-id="ashiyu">
+            <span class="ln1"><span class="time">09:20</span><span class="name">용암 나기사 공원 족욕 <em>溶岩なぎさ公園</em></span></span>
+            <span class="note">바다를 보며 무료 족욕. 사쿠라지마를 코앞에서.</span>
+            <span class="leg">⛴️ 11:20 배로 복귀 → 12:00 공항 출발</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="ashiyu" aria-label="족욕 방문"><i></i></label>
+        </li>
+        <li class="stop" data-id="koj">
+          <span class="chip">5</span>
+          <button class="stop-main" data-id="koj">
+            <span class="ln1"><span class="time">12:50</span><span class="name">가고시마공항 <em>鹿児島空港</em></span></span>
+            <span class="note">주유 후 오릭스 13:00 반납. 15:15 가고시마 출발 → 17:05 인천.</span>
+            <span class="leg">🚗 47분 · 40km</span>
+          </button>
+          <label class="tick"><input type="checkbox" data-key="koj" aria-label="가고시마공항 도착"><i></i></label>
+        </li>
+      </ol>
+    </section>
+
+    <section class="book">
+      <h2>예약 · 확정 정보</h2>
+      <dl style="margin:0">
+        <div class="brow"><dt>항공</dt><dd>1/9(토) <span class="mono">09:20</span> 인천 → <span class="mono">11:00</span> 미야자키 (대한항공)<span class="hint">1/12(화) <span class="mono">15:15</span> 가고시마 → <span class="mono">17:05</span> 인천 (제주항공)</span></dd></div>
+        <div class="brow"><dt>렌트카</dt><dd>오릭스 소형 5인승(SA) · 편도 · <span class="mono">27,390엔</span> 현장결제<span class="hint">1/9 12:00 오릭스 미야자키공항점 인수 → 1/12 13:00 오릭스 가고시마공항점 반납 · 1/2까지 무료취소 · 겨울 타이어 여부 확인 · NOC(자차 보상) 미포함(현장 추가 가능)</span></dd></div>
+        <div class="brow"><dt>숙소</dt><dd>1/9 도미인 미야자키 · 1/10 모미지다니 세이류소<span class="hint">1/11 가고시마 시내 — <b>미정</b></span></dd></div>
+      </dl>
+    </section>
+
+    <section class="book prep">
+      <h2>출발 전 체크리스트</h2>
+      <div class="progress"><div class="bar"><span id="pbar"></span></div><span class="num" id="pnum">0 / 9</span></div>
+      <ul class="plist" id="plist">
+        <li><span class="pt">여권 유효기간 확인<small>4명 모두 6개월 이상 남았는지</small></span><label class="tick"><input type="checkbox" data-key="prep-passport" aria-label="여권 확인"><i></i></label></li>
+        <li><span class="pt">국제운전면허증 발급<small>제네바 협약판 · 운전자 전원 1매씩</small></span><label class="tick"><input type="checkbox" data-key="prep-license" aria-label="국제운전면허증"><i></i></label></li>
+        <li><span class="pt">오릭스 예약 확인서 저장<small>인수 12:00 미야자키공항점 · 반납 13:00 가고시마공항점 · 현장결제</small></span><label class="tick"><input type="checkbox" data-key="prep-car" aria-label="렌트카 예약 확인"><i></i></label></li>
+        <li><span class="pt">엔화 현금 준비<small>렌트카 27,390엔 현장결제 + 주유·식비</small></span><label class="tick"><input type="checkbox" data-key="prep-cash" aria-label="엔화 준비"><i></i></label></li>
+        <li><span class="pt">숙소 3곳 예약 확인<small>도미인 · 세이류소 · 가고시마 시내(미정)</small></span><label class="tick"><input type="checkbox" data-key="prep-hotel" aria-label="숙소 확인"><i></i></label></li>
+        <li><span class="pt">여행자 보험 가입<small>렌트카 사고·질병 포함</small></span><label class="tick"><input type="checkbox" data-key="prep-insure" aria-label="여행자 보험"><i></i></label></li>
+        <li><span class="pt">방한 준비<small>다카치호·기리시마는 아침 영하 가능</small></span><label class="tick"><input type="checkbox" data-key="prep-cold" aria-label="방한 준비"><i></i></label></li>
+        <li><span class="pt">차량용 충전기·보조배터리<small>4인 · 내비는 휴대폰 구글맵 사용</small></span><label class="tick"><input type="checkbox" data-key="prep-charge" aria-label="충전기"><i></i></label></li>
+        <li><span class="pt">상비약·멀미약<small>와인딩 구간 많음 (다카치호·기리시마)</small></span><label class="tick"><input type="checkbox" data-key="prep-med" aria-label="상비약"><i></i></label></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><b>지도·좌표</b> 장소 좌표는 Google Maps (2026-12-17 조회) 기준이며, 지도는 OpenStreetMap 기반의 <b>인터랙티브 지도(Leaflet)</b>입니다. 지도 위 동선 선은 실제 도로가 아닌 보기 편한 <b>동선 개요</b>이고, 구간 이동 시간은 같은 날짜·시간대 구글 경로 조회값이라 교통 상황에 따라 달라집니다. 지도의 핀을 누르면 상세 구글맵이 열립니다.</p>
+      <p><b>영업시간·휴무</b>는 2026-12-17 기준 확인값입니다. 연휴 기간(1/9~12) 변동이 있을 수 있으니 료칸·식당은 전날 한 번 더 확인하세요.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+window.__pageErrors = [];
+window.addEventListener('error', function(e){ window.__pageErrors.push(String((e && e.message) || e)); });
+window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.push(String(e && e.reason)); });
+
+const PLACES = [
+  {id:'kmi',lb:1,day:1,n:1,name:'미야자키공항',jp:'宮崎空港',time:'11:00',lat:31.876206,lng:131.448398,area:'main',off:[34,-8],side:'l',
+   addr:'〒880-0912 미야자키현 미야자키시 아카에',url:'https://maps.google.com/?cid=764775556610470098&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'11:00 도착 · 12:00 오릭스 차량 인수'},
+  {id:'aoshima',day:1,n:2,name:'아오시마',jp:'青島',time:'12:15',lat:31.805292,lng:131.475650,area:'main',off:[52,-4],side:'l',
+   addr:'〒889-2162 미야자키현 미야자키시 아오시마 2초메',url:'https://maps.google.com/?cid=12346894519460396068&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'도깨비 빨래판 산책 · 점심 12:15~13:30'},
+  {id:'horikiri',day:1,n:3,name:'호리키리고개',jp:'堀切峠',time:'13:45',lat:31.776672,lng:131.482375,area:'main',off:[6,45],side:'l',
+   addr:'984 Uchiumi, Miyazaki 889-2164',url:'https://maps.google.com/?cid=6463877764480135328&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'미치노에키 피닉스 · 절벽 드라이브'},
+  {id:'sunmesse',lb:1,day:1,n:4,name:'선멧세 니치난',jp:'サンメッセ日南',time:'14:35',lat:31.662555,lng:131.461155,area:'main',off:[-56,-31],side:'l',
+   addr:'2650 Miyaura, Nichinan, Miyazaki 887-0101',url:'https://maps.google.com/?cid=3594970311673907321&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'모아이 7기 · 09:30~17:00 (화·수 휴무)'},
+  {id:'udo',rec:1,lb:1,day:1,n:5,name:'우도신궁',jp:'鵜戸神宮',time:'16:05',lat:31.650448,lng:131.466692,area:'main',off:[39,13],side:'l',
+   addr:'3232 Miyaura, Nichinan, Miyazaki 887-0101',url:'https://maps.google.com/?cid=9733940165167270939&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'선멧세에서 11분 · 절벽 굴 안의 신사'},
+  {id:'dormy',lb:1,day:1,n:6,name:'도미인 미야자키',jp:'ドーミーイン宮崎',time:'17:50',lat:31.911655,lng:131.421918,area:'main',off:[-52,-24],side:'t',
+   addr:'2-5-32 Tachibanadorinishi, Miyazaki 880-0001',url:'https://maps.google.com/?cid=13559069426144492254&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'1/9 숙소 · 최상층 노천온천'},
+  {id:'maruman',day:1,n:7,name:'마루만 야키토리 본점',jp:'丸万焼鳥 本店',time:'19:00',lat:31.914506,lng:131.421854,area:'none',
+   addr:'3-6-7 Tachibanadorinishi, Miyazaki 880-0001',url:'https://maps.google.com/?cid=14045731266967889105&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'17:00~21:00 · 일요일 휴무'},
+  {id:'ajisho',day:1,n:8,name:'아지쇼 오츠카',jp:'味処 大塚',time:'19:00',lat:31.912420,lng:131.398851,area:'none',
+   addr:'Kyozono-3176 Otsukacho, Miyazaki 880-0951',url:'https://maps.google.com/?cid=13945529517244480882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'치킨난반 노포 · 11:00~21:00'},
+
+  {id:'takachiho',lb:1,day:2,n:1,name:'다카치호 협곡',jp:'高千穂峡',time:'09:45',lat:32.701278,lng:131.300727,area:'main',off:[54,18],side:'l',
+   addr:'〒882-1103 미야자키현 니시우스키군 다카치호조',url:'https://maps.google.com/?cid=6375229180841893771&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'마나이 폭포 산책 · 보트는 사전예약'},
+  {id:'amano',rec:1,day:2,n:2,name:'아마노이와토 신사',jp:'天岩戸神社',time:'12:30',lat:32.733839,lng:131.349527,area:'main',off:[-22,-52],side:'t',
+   addr:'1073-1 Iwato, Takachiho, Miyazaki 882-1621',url:'https://maps.google.com/?cid=18415006675551501476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'협곡에서 17분 · 해 뜼는 동굴의 신사'},
+  {id:'seiryuso',lb:1,day:2,n:3,name:'모미지다니 세이류소',jp:'もみじ谷 清流荘',time:'17:30',lat:31.888230,lng:130.829310,area:'main',off:[-56,-32],side:'r',
+   addr:'3806 Makizonocho Takachiho, Kirishima 899-6603',url:'https://maps.google.com/?cid=6362748738860006384&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'1/10 숙소 · 료칸 석식·노천온천'},
+  {id:'teruha',rec:1,day:2,n:'↺',name:'테루하 현수교',jp:'照葉大吊橋',time:'추천',lat:32.028634,lng:131.194410,area:'main',off:[0,0],side:'r',
+   addr:'Minamimata, Aya, Miyazaki 880-1303',url:'https://maps.google.com/?cid=2665834678516613061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'아야초 계곡 위 현수교 · 09:00~17:00 · 350엔'},
+
+  {id:'shinwa',day:3,n:1,name:'기리시마 신와노사토 공원',jp:'霧島神話の里公園',time:'10:30',lat:31.864067,lng:130.853094,area:'main',off:[54,-14],side:'t',
+   addr:'2583-22 Kirishimataguchi, Kirishima 899-4201',url:'https://maps.google.com/?cid=8257268896242117967&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'사쿠라지마 전망 · 슬라이드'},
+  {id:'maruo',day:3,n:2,name:'마루오 폭포',jp:'丸尾滝',time:'12:10',lat:31.893177,lng:130.832064,area:'main',off:[-12,46],side:'b',
+   addr:'Makizonocho Takachiho, Kirishima 899-6603',url:'https://maps.google.com/?cid=9457173939475443166&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'유황 온천수 폭포'},
+  {id:'kirishimajingu',rec:1,day:3,n:3,name:'기리시마 신궁',jp:'霧島神宮',time:'13:10',lat:31.858658,lng:130.871367,area:'main',off:[78,60],side:'r',
+   addr:'2608-5 Kirishimataguchi, Kirishima 899-4201',url:'https://maps.google.com/?cid=15237092563074731148&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'국보 본전 · 수령 800년 삼나무'},
+  {id:'senganen',rec:1,lb:1,day:3,n:4,name:'센간엔 정원',jp:'仙巌園',time:'15:00',lat:31.617415,lng:130.577197,area:'inset',off:[0,0],side:'t',
+   addr:'9700-1 Yoshinocho, Kagoshima 892-0871',url:'https://maps.google.com/?cid=6444271483244644415&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'사쓰마 정원 · 09:00~17:00'},
+  {id:'shiroyama',rec:1,lb:1,day:3,n:5,name:'시로야마 전망대',jp:'城山公園 展望台',time:'16:50',lat:31.596242,lng:130.550046,area:'inset',off:[-45,-30],side:'r',
+   addr:'22-13 Shiroyamacho, Kagoshima 892-0853',url:'https://maps.google.com/?cid=10126553771804279967&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'사쿠라지마 야경'},
+  {id:'kago_stay',day:3,n:6,name:'가고시마 시내 숙소',jp:'鹿児島市内',time:'17:45',lat:31.591189,lng:130.554737,area:'inset',off:[5,55],side:'b',
+   addr:'텐몬칸 · 중앙역 권역 (숙소 미정)',url:'https://maps.google.com/?cid=7069940424651044107&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'1/11 숙소 · 미정'},
+  {id:'kurokatsu',day:3,n:7,name:'쿠로카츠테이 중앙역 본점',jp:'黒かつ亭 中央駅本店',time:'19:00',lat:31.581690,lng:130.545040,area:'none',
+   addr:'16-9 Chuo-cho, Kagoshima 890-0053',url:'https://maps.google.com/?cid=2422889359695534477&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'11:00~15:30 / 17:00~22:00 · 월요일 영업'},
+  {id:'fukunoya',day:3,n:8,name:'쿠로부타 후쿠야',jp:'黒豚ふくのや',time:'19:00',lat:31.590631,lng:130.555640,area:'none',
+   addr:'15-4 Sennichi-cho, Kagoshima 892-0843',url:'https://maps.google.com/?cid=1761219886887874290&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'흑돼지 샤브·돈카츠 · 예약 가능'},
+
+  {id:'ferry_term',day:4,n:1,name:'가고시마항 페리 터미널',jp:'桜島フェリー',time:'08:45',lat:31.596454,lng:130.562820,area:'inset',off:[60,-25],side:'t',
+   addr:'4-1 Honkoshinmachi, Kagoshima 892-0814',url:'https://maps.google.com/?cid=2749874793481900392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'터미널 주차 후 도보 승선 · 15~20분 간격'},
+  {id:'sakura_port',lb:1,day:4,n:2,name:'사쿠라지마항',jp:'桜島港',time:'09:10',lat:31.592185,lng:130.599858,area:'inset',off:[-10,-45],side:'t',
+   addr:'2 Sakurajimayokoyamacho, Kagoshima 891-1419',url:'https://maps.google.com/?cid=1818774992678433433&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'편도 15분 도착'},
+  {id:'ashiyu',day:4,n:3,name:'용암 나기사 공원 족욕',jp:'溶岩なぎさ公園 足湯',time:'09:20',lat:31.591492,lng:130.593414,area:'inset',off:[10,50],side:'b',
+   addr:'1722 Sakurajimayokoyamacho, Kagoshima 891-1419',url:'https://maps.google.com/?cid=10800869470495197457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'무료 족욕 · 사쿠라지마 앞바다'},
+  {id:'koj',lb:1,day:4,n:4,name:'가고시마공항',jp:'鹿児島空港',time:'12:50',lat:31.800719,lng:130.720259,area:'main',off:[0,0],side:'l',
+   addr:'822 Mizobechofumoto, Kirishima 899-6404',url:'https://maps.google.com/?cid=5672331951911767913&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA',
+   note:'13:00 오릭스 반납 · 15:15 출발'}
+];
+
+const ROUTES = [
+  /* ── 1일차 ── */
+  {day:1,area:'main',pts:[[31.876206,131.448398],[31.805292,131.475650],[31.776672,131.482375],[31.662555,131.461155],[31.668,131.437],[31.74,131.415],[31.80,131.400],[31.86,131.405],[31.911655,131.421918]]},
+  {day:1,area:'main',rec:true,pts:[[31.662555,131.461155],[31.657,131.4645],[31.650448,131.466692]]},
+  /* ── 2일차 ── */
+  {day:2,area:'main',pts:[[31.911655,131.421918],[31.96,131.47],[32.13,131.51],[32.40,131.62],[32.58,131.67],[32.66,131.44],[32.701278,131.300727]]},
+  {day:2,area:'main',pts:[[32.701278,131.300727],[32.665,131.14],[32.68,130.99],[32.755,130.80],[32.60,130.62],[32.45,130.60],[32.22,130.76],[32.06,130.84],[31.98,130.73],[31.888230,130.829310]]},
+  {day:2,area:'main',rec:true,pts:[[32.701278,131.300727],[32.72,131.323],[32.733839,131.349527]]},
+  {day:2,area:'main',rec:true,pts:[[31.911655,131.421918],[32.028634,131.194410],[31.96,131.05],[31.98,130.92],[32.03,130.86],[31.888230,130.829310]]},
+  /* ── 3일차 ── */
+  {day:3,area:'main',pts:[[31.888230,130.829310],[31.864067,130.853094],[31.893177,130.832064],[31.90,130.76],[31.85,130.72],[31.72,130.65],[31.64,130.60],[31.591189,130.554737]]},
+  {day:3,area:'main',rec:true,pts:[[31.893177,130.832064],[31.872,130.846],[31.858658,130.871367]]},
+  {day:3,area:'inset',pts:[[31.604,130.582],[31.596,130.566],[31.591189,130.554737]]},
+  {day:3,area:'inset',rec:true,pts:[[31.591189,130.554737],[31.601,130.564],[31.609,130.572],[31.617415,130.577197]]},
+  {day:3,area:'inset',rec:true,pts:[[31.617415,130.577197],[31.605,130.560],[31.596242,130.550046]]},
+  /* ── 4일차 ── */
+  {day:4,area:'main',pts:[[31.596454,130.562820],[31.63,130.58],[31.66,130.62],[31.70,130.66],[31.800719,130.720259]]},
+  {day:4,area:'inset',pts:[[31.591189,130.554737],[31.596454,130.562820]]},
+  {day:4,area:'inset',ferry:true,pts:[[31.596454,130.562820],[31.592185,130.599858]]},
+  {day:4,area:'inset',ferry:true,pts:[[31.592185,130.599858],[31.596454,130.562820]]}
+];
+
+const DAYS = {1:'1일차',2:'2일차',3:'3일차',4:'4일차'};
+const byId = {};
+PLACES.forEach(function(p){ byId[p.id] = p; });
+
+/* 주차별로 어느 일차의 일정에 등장하는지 (도미인 1·2, 세이류소 2·3, 가고시마 숙소 3·4) */
+const PLACE_DAYS = {};
+document.querySelectorAll('.day[data-day] .stop[data-id]').forEach(function(li){
+  const d = +li.closest('.day').dataset.day, id = li.dataset.id;
+  (PLACE_DAYS[id] = PLACE_DAYS[id] || new Set()).add(d);
+});
+PLACES.forEach(function(p){ if (!PLACE_DAYS[p.id]) PLACE_DAYS[p.id] = new Set([p.day]); });
+
+/* ── focus panel ── */
+const fBadge = document.getElementById('fBadge'), fName = document.getElementById('fName'), fJp = document.getElementById('fJp');
+const fMap = document.getElementById('fMap'), fAddr = document.getElementById('fAddr'), fLink = document.getElementById('fLink'), fJump = document.getElementById('fJump');
+const focusEl = document.getElementById('focus');
+const markers = {};
+let activeId = null;
+
+const DAY_COLOR = {};
+(function(){
+  const cs = getComputedStyle(document.documentElement);
+  [1,2,3,4].forEach(function(d){ DAY_COLOR[d] = cs.getPropertyValue('--d' + d).trim(); });
+})();
+
+/* ── leaflet map ── */
+let map = null, allBounds = null;
+const routeLayers = [];
+const allPins = PLACES.filter(function(p){ return p.area !== 'none'; });
+
+if (typeof L !== 'undefined') {
+  map = L.map('map', {scrollWheelZoom:false, minZoom:7, maxZoom:18});
+  map.attributionControl.setPrefix(false);
+
+  const tileLight = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19, subdomains: 'abcd',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  });
+  const tileOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  });
+  tileLight.addTo(map);
+  L.control.layers({'밝은 지도 (OSM)': tileLight, 'OpenStreetMap 표준': tileOsm}, null, {position: 'topright'}).addTo(map);
+  L.control.scale({imperial: false, position: 'bottomleft'}).addTo(map);
+
+  /* Catmull-Rom로 동선 꺾인 점을 부드럽게 이어줌 */
+  function catmull(pts, steps){
+    if (pts.length < 3) return pts;
+    const out = [];
+    for (let i = 0; i < pts.length - 1; i++){
+      const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || pts[i+1];
+      for (let s = 0; s < steps; s++){
+        const t = s / steps, t2 = t*t, t3 = t2*t;
+        const la = 0.5*((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3);
+        const ln = 0.5*((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
+        out.push([la, ln]);
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  ROUTES.forEach(function(r){
+    const pts = catmull(r.pts, 10);
+    const col = DAY_COLOR[r.day];
+    let base, opts;
+    if (r.rec){
+      base = .9;
+      opts = {color: col, weight: 4, opacity: base, dashArray: '7 9', lineCap: 'round'};
+    } else if (r.ferry){
+      base = .78;
+      opts = {color: col, weight: 3.5, opacity: base, dashArray: '1.5 9', lineCap: 'round'};
+    } else {
+      base = .9;
+      opts = {color: col, weight: 5, opacity: base, lineCap: 'round', lineJoin: 'round'};
+    }
+    opts.interactive = false;
+    let halo = null;
+    if (!r.rec && !r.ferry){
+      halo = L.polyline(pts, {color: col, weight: 11, opacity: .17, interactive: false, lineCap: 'round', lineJoin: 'round'}).addTo(map);
+    }
+    const line = L.polyline(pts, opts).addTo(map);
+    routeLayers.push({r: r, line: line, halo: halo, base: base});
+  });
+
+  allBounds = L.latLngBounds(allPins.map(function(p){ return [p.lat, p.lng]; }));
+
+  allPins.forEach(function(p){
+    const icon = L.divIcon({
+      className: 'mk-wrap',
+      html: '<div class="mk' + (p.rec ? ' rec' : '') + '" data-day="' + p.day + '" data-id="' + p.id + '">' + p.n + '</div>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12]
+    });
+    const mk = L.marker([p.lat, p.lng], {icon: icon, title: DAYS[p.day] + ' ' + p.name + (p.rec ? ' · 추천' : ''), keyboard: true});
+    mk.bindTooltip(p.name + (p.rec ? ' · 추천' : ''), {direction: 'top', offset: [0, -11], className: 'mk-tip', opacity: .96});
+    mk.on('click', function(){ select(p.id, 'pin'); });
+    mk.addTo(map);
+    mk._baseZ = mk.options.zIndexOffset || 0;
+    markers[p.id] = mk;
+  });
+
+  map.fitBounds(allBounds, {padding: [24, 24]});
+
+  const zoomInset = document.getElementById('zoomInset');
+  if (zoomInset) zoomInset.addEventListener('click', function(){
+    map.flyToBounds([[31.575, 130.536], [31.628, 130.616]], {padding: [18, 18], duration: .6});
+  });
+}
+
+/* ── selection ── */
+function select(id, from){
+  const p = byId[id];
+  if (!p) return;
+  focusEl.dataset.day = p.day;
+  fBadge.textContent = DAYS[p.day];
+  fName.textContent = p.name;
+  fJp.textContent = p.time + ' · ' + p.jp;
+  fAddr.textContent = p.addr;
+  fLink.href = p.url || ('https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng);
+  const src = 'https://maps.google.com/maps?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) + '&z=15&output=embed';
+  if (fMap.getAttribute('src') !== src) fMap.setAttribute('src', src);
+  document.querySelectorAll('.mk.is-active,.stop.is-active').forEach(function(n){ n.classList.remove('is-active'); });
+  document.querySelectorAll('.mk[data-id="' + id + '"]').forEach(function(n){ n.classList.add('is-active'); });
+  document.querySelectorAll('.stop[data-id="' + id + '"]').forEach(function(n){ n.classList.add('is-active'); });
+  if (activeId && markers[activeId]) markers[activeId].setZIndexOffset(markers[activeId]._baseZ || 0);
+  activeId = id;
+  const mk = markers[id];
+  if (mk){ mk.setZIndexOffset(1000); mk.openTooltip(); }
+  fJump.onclick = function(ev){
+    ev.preventDefault();
+    const row = document.querySelector('.stop[data-id="' + id + '"]');
+    if (row) row.scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
+  if (from !== 'boot'){
+    const r = focusEl.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) focusEl.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+}
+
+/* ── day filter ── */
+const filters = document.getElementById('filters');
+function applyFilter(day){
+  filters.querySelectorAll('.fbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.day === day); });
+  const dn = (day === 'all') ? null : +day;
+  allPins.forEach(function(p){
+    const mk = markers[p.id]; if (!mk) return;
+    const on = !dn || (PLACE_DAYS[p.id] && PLACE_DAYS[p.id].has(dn));
+    mk.setOpacity(on ? 1 : .2);
+    const el = mk.getElement() && mk.getElement().querySelector('.mk');
+    if (el) el.classList.toggle('is-dim', !on);
+    if (!on || !p.lb) mk.closeTooltip();
+    if (on && p.lb && dn) mk.openTooltip();
+  });
+  routeLayers.forEach(function(o){
+    const on = !dn || o.r.day === dn;
+    o.line.setStyle({opacity: on ? o.base : .07});
+    if (o.halo) o.halo.setStyle({opacity: on ? .17 : .025});
+  });
+  if (!map) return;
+  if (!dn){
+    map.flyToBounds(allBounds, {padding: [24, 24], duration: .5});
+  } else {
+    const pts = allPins.filter(function(p){ return PLACE_DAYS[p.id] && PLACE_DAYS[p.id].has(dn); }).map(function(p){ return [p.lat, p.lng]; });
+    if (pts.length) map.flyToBounds(L.latLngBounds(pts), {padding: [36, 36], duration: .5});
+  }
+}
+filters.addEventListener('click', function(e){
+  const btn = e.target.closest('.fbtn');
+  if (!btn) return;
+  applyFilter(btn.dataset.day);
+});
+
+/* ── checkboxes (localStorage) ── */
+const KEY = function(id){ return 'k27.check.' + id; };
+function loadChecks(){
+  document.querySelectorAll('input[data-key]').forEach(function(inp){
+    try { if (localStorage.getItem(KEY(inp.dataset.key)) === '1') inp.checked = true; } catch (err){}
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const all = document.querySelectorAll('.plist input[data-key]');
+  let done = 0;
+  all.forEach(function(i){ if (i.checked) done++; });
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const bar = document.getElementById('pbar'), num = document.getElementById('pnum');
+  if (bar) bar.style.width = pct + '%';
+  if (num) num.textContent = done + ' / ' + all.length;
+  document.querySelectorAll('.day').forEach(function(d){
+    const boxes = d.querySelectorAll('.timeline input[data-key]');
+    const dn = d.querySelectorAll('.timeline input[data-key]:checked').length;
+    const meta = d.querySelector('.day-meta');
+    if (!meta) return;
+    let tag = meta.querySelector('.cnt');
+    if (!tag){ tag = document.createElement('span'); tag.className = 'cnt'; meta.appendChild(tag); }
+    tag.textContent = ' · 체크 ' + dn + '/' + boxes.length;
+    tag.style.cssText = 'font:600 11px JetBrains Mono,monospace;color:var(--ink-3);margin-left:6px';
+  });
+}
+document.addEventListener('change', function(e){
+  const inp = e.target.closest && e.target.closest('input[data-key]');
+  if (!inp) return;
+  try {
+    if (inp.checked) localStorage.setItem(KEY(inp.dataset.key), '1');
+    else localStorage.removeItem(KEY(inp.dataset.key));
+  } catch (err){}
+  updateProgress();
+});
+
+document.querySelectorAll('.stop-main').forEach(function(btn){
+  btn.addEventListener('click', function(){ select(btn.dataset.id, 'stop'); });
+});
+
+/* ── boot ── */
+loadChecks();
+select('kmi', 'boot');
+</script>
+</body>
+</html>
